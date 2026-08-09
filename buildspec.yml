@@ -3,18 +3,17 @@ version: 0.2
 phases:
   install:
     runtime-versions:
-      nodejs: 20
-    commands:
-      - npm install -g @angular/cli@17
+      nodejs: 22
+
   pre_build:
     commands:
       - npm install
+
   build:
     commands:
-      - ng build --configuration production
+      - npx ng build --configuration production
       - ls -R dist
-    finally:
-      - echo 'This is the finally block execution!'
+
 artifacts:
   base-directory: dist/my-angular-project
   files:
